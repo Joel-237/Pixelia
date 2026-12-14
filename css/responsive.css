@@ -1,0 +1,152 @@
+/* =============================================================================
+   THE PRIVATE PROTOCOL — WHITE EDITION
+   responsive.css — conçu mobile-first : style.css = téléphone vertical.
+   Ici : petits écrans, écrans courts, tablettes et ordinateurs.
+   La version ordinateur est RECOMPOSÉE (colonnes, échelle), pas étirée.
+   ============================================================================= */
+
+/* ── Très petits téléphones (≤ 360 px) ─────────────────────────────────────── */
+@media (max-width: 360px) {
+  :root { --pad-x: 18px; }
+  .btn { padding: 0 1.4rem; letter-spacing: .2em; }
+  .choice { padding: .9rem .95rem; letter-spacing: .11em; font-size: .7rem; }
+  .card { padding: 1.25rem 1.05rem 1.3rem; }
+  .tagline { letter-spacing: .24em; }
+}
+
+/* ── Écrans courts (petits iPhone, navigateur avec barres) ─────────────────── */
+@media (max-height: 700px) {
+  :root { --pad-top: calc(env(safe-area-inset-top, 0px) + 64px); --pad-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); }
+  .frame img { max-height: 46vh; max-height: min(46dvh, 460px); }
+  .gallery { margin: 1rem 0 1rem; }
+  .slide { gap: 1.2rem; }
+  .quote { margin: 1.2rem 0 1.8rem; }
+  .tagline { margin-top: 1.4rem; }
+  .status { margin-top: 1.5rem; }
+}
+
+/* ── Téléphone en mode paysage ─────────────────────────────────────────────── */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --pad-top: calc(env(safe-area-inset-top, 0px) + 60px); }
+  .frame img { max-height: 58vh; max-width: 40vw; }
+  .slide { flex-direction: row; justify-content: center; gap: 2.4rem; }
+  .slide__text { text-align: left; }
+  .display__main { font-size: clamp(2.2rem, 9vh, 3.6rem); }
+}
+
+/* ── Tablettes ─────────────────────────────────────────────────────────────── */
+@media (min-width: 640px) {
+  :root { --pad-x: 40px; }
+  .seq__inner { max-width: 34rem; }
+  .seq__inner--wide { max-width: 64rem; }
+  .seq__inner--editorial { max-width: 33rem; }
+  .seq__inner--final { max-width: 36rem; }
+  .card { padding: 1.9rem 1.9rem 2rem; border-radius: 30px; }
+  .access__intro { font-size: 1.06rem; }
+  .msg { padding: 1.05rem 1.2rem 1.1rem 1rem; }
+  .prose p { font-size: 1.6rem; }
+  .prose p.em { font-size: 3.2rem; }
+  .prose--final p { font-size: 1.34rem; }
+  .btn { min-height: 58px; padding: 0 2.3rem; }
+  .btn--compact { min-height: 50px; padding: 0 1.6rem; }
+  .frame img { max-width: min(70vw, 520px); }
+}
+
+/* ── Ordinateurs (≥ 960 px) : nouvelles compositions ───────────────────────── */
+@media (min-width: 960px) {
+  :root { --pad-x: 64px; --pad-top: 96px; --pad-bottom: 56px; }
+
+  .sound { top: 20px; right: 28px; }
+
+  /* 01 — plus d'air, un titre plus monumental */
+  .display__main { font-size: clamp(4.6rem, 8.2vw, 7.4rem); }
+  .display__the  { font-size: .8rem; margin-bottom: 1.5rem; }
+  .tagline { font-size: .74rem; margin-top: 2.4rem; }
+  .quote { font-size: 1.85rem; margin: 1.9rem 0 3rem; }
+  .seq__inner { max-width: 40rem; }
+
+  /* 02 — la carte devient un petit « tableau de bord » centré */
+  .seq__inner:has(> .access) { max-width: 38rem; }
+  .feed { gap: 1rem; }
+
+  /* 03 — photo + légende côte à côte, en alternance gauche/droite */
+  .seq__inner--wide { max-width: 70rem; }
+  .gallery { margin: 2rem 0 2.2rem; }
+  .slide { flex-direction: row; justify-content: center; align-items: center; gap: clamp(3rem, 7vw, 7rem); }
+  .slide:nth-child(even) { flex-direction: row-reverse; }
+  .slide__text { flex: 0 1 19rem; max-width: 19rem; text-align: left; }
+  .slide:nth-child(even) .slide__text { text-align: right; }
+  .slide__cap { font-size: 2.1rem; }
+  .frame img { max-width: min(44vw, 560px); max-height: 66vh; max-height: min(66dvh, 680px); }
+
+  /* 04 — colonne titre à gauche, texte à droite */
+  .seq__inner--editorial {
+    max-width: 62rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .seq__inner--editorial .rule    { grid-column: 1; grid-row: 1; margin-bottom: 1.6rem; }
+  .seq__inner--editorial .eyebrow { grid-column: 1; grid-row: 2; font-size: .82rem; line-height: 2; }
+  .seq__inner--editorial .prose   { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .seq__inner--editorial .btn--quiet { grid-column: 2; grid-row: 4; }
+  .prose p { font-size: 1.6rem; margin-bottom: 1.1rem; }
+  .prose p.em { font-size: 3.3rem; margin: .3rem 0 1.5rem; }
+  .seq__inner--editorial .btn--quiet { justify-self: start; margin-top: 1.4rem; }
+
+  /* 05 (anniversaire) — texte à gauche, montage à droite */
+  .seq__inner--birthday {
+    max-width: 68rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas: "head montage" "foot montage";
+    grid-template-rows: 1fr 1fr;
+    column-gap: clamp(3rem, 7vw, 7rem);
+    text-align: left;
+  }
+  .bday__head { grid-area: head; align-items: flex-start; align-self: end; padding-bottom: 1.2rem; }
+  .bday__foot { grid-area: foot; align-items: flex-start; align-self: start; padding-top: .6rem; }
+  .montage    { grid-area: montage; align-self: center; justify-self: center; width: min(34vw, 31rem); margin: 0; gap: 1.1rem; }
+  .montage__col { gap: 1.1rem; }
+  .montage__col:nth-child(2) { margin-top: 2.4rem; }
+  .display--bday { font-size: clamp(2.6rem, 3.7vw, 4.4rem); }
+  .bday__msg { font-size: 1.7rem; max-width: 26rem; }
+  .bday__for { font-size: 1.7rem; }
+
+  /* 06 — recomposé en deux colonnes : le texte à gauche, la réponse à droite */
+  .seq__inner--final {
+    max-width: 68rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: clamp(3.5rem, 7vw, 7rem);
+    align-items: start;
+    text-align: left;
+  }
+  .seq__inner--final > .flower-mark { grid-column: 1; grid-row: 1; width: 60px; height: 60px; }
+  .seq__inner--final > .eyebrow     { grid-column: 1; grid-row: 2; }
+  .seq__inner--final > .display--final { grid-column: 1; grid-row: 3; font-size: clamp(3.6rem, 5.6vw, 5.4rem); line-height: 1.02; }
+  .seq__inner--final > .subtitle    { grid-column: 1; grid-row: 4; }
+  .seq__inner--final > .prose--final { grid-column: 1; grid-row: 5; margin-top: 1.6rem; text-align: left; }
+  .seq__inner--final > .answer,
+  .seq__inner--final > .done        { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+  .prose--final p { font-size: 1.28rem; text-wrap: pretty; }
+  .answer { align-items: stretch; }
+  .answer .question { font-size: 1.85rem; margin-top: 0; text-align: left; }
+  .btn--send { align-self: flex-start; max-width: 100%; }
+  .note { text-align: left; }
+  .choice { font-size: .76rem; padding: 1.1rem 1.4rem; }
+}
+
+/* ── Grands écrans ─────────────────────────────────────────────────────────── */
+@media (min-width: 1500px) {
+  html { font-size: 17px; }
+}
+
+/* ── Écrans tactiles : cibles confortables ─────────────────────────────────── */
+@media (pointer: coarse) {
+  .sound__btn { width: 44px; height: 44px; }
+  .btn { min-height: 56px; }
+}

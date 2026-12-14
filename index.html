@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Private Protocol</title>
+  <meta name="description" content="A story written especially for you.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="The Private Protocol">
+  <meta property="og:description" content="A story written especially for you.">
+
+  <!-- Typographies : Cormorant Garamond (titres) + Inter (interface).
+       Google Fonts ne demande aucun compte. Si la connexion échoue, des polices système élégantes prennent le relais. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F7DDE5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E8799B'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<noscript><p class="noscript" id="noscript-msg">Cette petite expérience a besoin de JavaScript pour s'afficher.</p></noscript>
+
+<!-- ============================ COMMANDES SON ============================ -->
+<div class="sound rv-soft" id="sound" aria-label="Son">
+  <div class="sound__pill">
+    <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button class="sound__btn" id="sound-toggle" type="button" aria-pressed="false">
+      <svg class="ico ico--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11" /></svg>
+      <svg class="ico ico--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+    </button>
+    <button class="sound__btn" id="sound-settings" type="button" aria-expanded="false" aria-controls="sound-panel">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 16h14" /><circle cx="9" cy="8" r="2.1" class="fill-bg" /><circle cx="15" cy="16" r="2.1" class="fill-bg" /></svg>
+    </button>
+  </div>
+  <div class="sound__panel" id="sound-panel" hidden>
+    <label class="sound__row" for="sound-volume">
+      <span data-cfg="sound.volume"></span>
+      <output id="sound-volume-out" for="sound-volume">25</output>
+    </label>
+    <input class="range" id="sound-volume" type="range" min="0" max="100" step="1" value="25">
+    <label class="switch"><input type="checkbox" id="sound-music" checked><span class="switch__ui" aria-hidden="true"></span><span data-cfg="sound.music"></span></label>
+    <label class="switch"><input type="checkbox" id="sound-sfx" checked><span class="switch__ui" aria-hidden="true"></span><span data-cfg="sound.effects"></span></label>
+  </div>
+</div>
+
+<main id="app">
+
+  <!-- ====================================================================
+       SÉQUENCE 01 — THE INVITATION   (fond blanc pur, deux cercles pastel)
+       ==================================================================== -->
+  <section class="seq" id="seq-1" data-seq="1" data-music="intro" aria-labelledby="t1">
+    <div class="bg bg--invitation" aria-hidden="true">
+      <!-- Cercle rose poudré, coin haut-gauche : disque + deux anneaux fins -->
+      <svg class="orb orb--rose" viewBox="0 0 480 480" focusable="false">
+        <defs>
+          <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FBE9EF"/><stop offset="1" stop-color="#F7DDE5"/>
+          </linearGradient>
+        </defs>
+        <circle cx="240" cy="240" r="200" fill="url(#gRose)"/>
+        <circle cx="240" cy="240" r="222" fill="none" stroke="#E8799B" stroke-opacity=".28" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <circle cx="240" cy="240" r="244" fill="none" stroke="#E8799B" stroke-opacity=".14" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <!-- Cercle pêche, coin bas-droit : plus petit, plus discret -->
+      <svg class="orb orb--peach" viewBox="0 0 480 480" focusable="false">
+        <defs>
+          <linearGradient id="gPeach" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFE4D1"/><stop offset="1" stop-color="#FFCFAE"/>
+          </linearGradient>
+        </defs>
+        <circle cx="240" cy="240" r="190" fill="url(#gPeach)" fill-opacity=".72"/>
+        <circle cx="240" cy="240" r="214" fill="none" stroke="#F28B78" stroke-opacity=".26" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <div class="seq__scroller">
+      <div class="seq__inner">
+        <p class="eyebrow rv" id="inv-for" hidden></p>
+
+        <h1 class="display" id="t1" tabindex="-1" aria-label="The Private Protocol">
+          <span class="display__the rv" id="inv-the" aria-hidden="true"></span>
+          <span class="display__main" id="inv-main" aria-hidden="true"></span>
+        </h1>
+
+        <p class="tagline rv" data-cfg="invitation.tagline"></p>
+
+        <p class="status rv">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span data-cfg="invitation.status"></span>
+        </p>
+
+        <p class="quote rv" data-cfg="invitation.quote"></p>
+
+        <button class="btn btn--primary rv" id="btn-discover" type="button">
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span class="btn__label" data-cfg="invitation.button"></span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+          <span class="btn__progress" aria-hidden="true"></span>
+        </button>
+
+        <p class="hint rv" id="inv-hint">
+          <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg>
+          <span data-cfg="invitation.hint"></span>
+        </p>
+        <p class="hint hint--opening" id="inv-opening" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SÉQUENCE 02 — PRIVATE ACCESS   (fond blanc cassé, carte + cadenas)
+       ==================================================================== -->
+  <section class="seq seq--ivory" id="seq-2" data-seq="2" data-music="access" aria-labelledby="t2" inert aria-hidden="true">
+    <div class="bg bg--access" aria-hidden="true">
+      <!-- Anneaux fins, coin haut-droit, partiellement visibles -->
+      <svg class="rings" viewBox="0 0 600 600" focusable="false">
+        <circle cx="300" cy="300" r="140" fill="#F7DDE5" fill-opacity=".55"/>
+        <circle cx="300" cy="300" r="190" fill="none" stroke="#E8799B" stroke-opacity=".22" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <circle cx="300" cy="300" r="240" fill="none" stroke="#E8799B" stroke-opacity=".14" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <circle cx="300" cy="300" r="290" fill="none" stroke="#E8799B" stroke-opacity=".08" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <div class="seq__scroller">
+      <div class="seq__inner">
+        <article class="card access rv" aria-labelledby="t2">
+          <header class="access__head">
+            <span class="lock" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.05" class="fill-ink"/><path d="M12 16.2v1.6"/></svg>
+            </span>
+            <div class="access__titles">
+              <h2 class="label" id="t2" tabindex="-1" data-cfg="access.heading"></h2>
+              <p class="access__status"><span class="status__dot status__dot--ok" aria-hidden="true"></span><span data-cfg="access.status"></span></p>
+            </div>
+          </header>
+
+          <p class="access__intro rv" data-cfg="access.intro"></p>
+
+          <ul class="feed" id="access-feed" aria-live="polite"></ul>
+        </article>
+
+        <button class="btn btn--primary rv" id="btn-access-next" type="button">
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span class="btn__label" data-cfg="access.button"></span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SÉQUENCE 03 — OUR LITTLE MEMORIES   (presque blanc, les photos seules)
+       ==================================================================== -->
+  <section class="seq seq--soft" id="seq-3" data-seq="3" data-music="memories" aria-labelledby="t3" inert aria-hidden="true">
+    <div class="seq__scroller seq__scroller--gallery">
+      <div class="seq__inner seq__inner--wide">
+        <h2 class="eyebrow rv" id="t3" tabindex="-1" data-cfg="memories.heading"></h2>
+
+        <div class="gallery" id="gallery" role="group" aria-roledescription="carrousel" aria-label="Photos"></div>
+
+        <div class="gallery__nav rv" id="gallery-nav">
+          <button class="icon-btn" id="gal-prev" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10.5 6.5 5 12l5.5 5.5"/></svg>
+          </button>
+          <div class="dots" id="gal-dots"></div>
+          <button class="btn btn--primary btn--compact" id="gal-next" type="button">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span class="btn__label" id="gal-next-label"></span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SÉQUENCE 04 — A MESSAGE FOR YOU   (composition éditoriale blanche)
+       ==================================================================== -->
+  <section class="seq" id="seq-4" data-seq="4" data-music="message" aria-labelledby="t4" inert aria-hidden="true">
+    <div class="seq__scroller seq__scroller--tap" id="msg-scroller">
+      <div class="seq__inner seq__inner--editorial">
+        <span class="rule rv" aria-hidden="true"></span>
+        <h2 class="eyebrow eyebrow--lg rv" id="t4" tabindex="-1" data-cfg="message.heading"></h2>
+        <div class="prose" id="msg-body"></div>
+        <button class="btn btn--quiet rv" id="btn-message-next" type="button">
+          <span class="btn__label" data-cfg="message.button"></span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SÉQUENCE 05 — JOYEUX ANNIVERSAIRE   (montage des 4 photos + confettis doux)
+       ==================================================================== -->
+  <section class="seq" id="seq-5" data-seq="5" data-music="birthday" aria-labelledby="t5" inert aria-hidden="true">
+    <div class="bg bg--birthday" aria-hidden="true">
+      <!-- Disque rose poudré, coin haut-droit, avec un anneau fin -->
+      <svg class="b-orb b-orb--rose" viewBox="0 0 480 480" focusable="false">
+        <circle cx="240" cy="240" r="200" fill="#F7DDE5" fill-opacity=".78"/>
+        <circle cx="240" cy="240" r="224" fill="none" stroke="#E8799B" stroke-opacity=".22" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <!-- Disque pêche, coin bas-gauche, plus discret -->
+      <svg class="b-orb b-orb--peach" viewBox="0 0 480 480" focusable="false">
+        <circle cx="240" cy="240" r="190" fill="#FFDCC2" fill-opacity=".6"/>
+        <circle cx="240" cy="240" r="214" fill="none" stroke="#F28B78" stroke-opacity=".2" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <div class="seq__scroller seq__scroller--tap">
+      <div class="seq__inner seq__inner--birthday">
+        <div class="bday__head">
+          <p class="eyebrow rv" data-cfg="birthday.eyebrow"></p>
+          <h2 class="display display--bday" id="t5" tabindex="-1"></h2>
+          <p class="bday__for rv" id="bday-for" hidden></p>
+        </div>
+
+        <div class="montage" id="montage" role="group" aria-label="Quatre photos"></div>
+
+        <div class="bday__foot">
+          <p class="bday__msg rv" data-cfg="birthday.message"></p>
+          <p class="bday__from rv" id="bday-from"></p>
+          <button class="btn btn--primary rv" id="btn-birthday-next" type="button">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span class="btn__label" data-cfg="birthday.button"></span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SÉQUENCE 06 — OUR NEXT CHAPTER   (épurée, un seul accent rose-orange)
+       ==================================================================== -->
+  <section class="seq" id="seq-6" data-seq="6" data-music="finale" aria-labelledby="t6" inert aria-hidden="true">
+    <div class="bg bg--final" aria-hidden="true">
+      <!-- Cercle pastel + anneau, bas de l'écran -->
+      <svg class="final-orb" viewBox="0 0 480 480" focusable="false">
+        <circle cx="240" cy="240" r="200" fill="#F7DDE5" fill-opacity=".6"/>
+        <circle cx="240" cy="240" r="226" fill="none" stroke="#E8799B" stroke-opacity=".2" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <div class="seq__scroller seq__scroller--tap" id="final-scroller">
+      <div class="seq__inner seq__inner--final">
+        <!-- Fleur minimale au trait (6 pétales + cœur), dessinée en SVG -->
+        <svg class="flower-mark rv" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <g vector-effect="non-scaling-stroke">
+            <ellipse cx="100" cy="62" rx="17" ry="38" transform="rotate(0 100 100)"/>
+            <ellipse cx="100" cy="62" rx="17" ry="38" transform="rotate(60 100 100)"/>
+            <ellipse cx="100" cy="62" rx="17" ry="38" transform="rotate(120 100 100)"/>
+            <ellipse cx="100" cy="62" rx="17" ry="38" transform="rotate(180 100 100)"/>
+            <ellipse cx="100" cy="62" rx="17" ry="38" transform="rotate(240 100 100)"/>
+            <ellipse cx="100" cy="62" rx="17" ry="38" transform="rotate(300 100 100)"/>
+            <circle cx="100" cy="100" r="8"/>
+          </g>
+        </svg>
+        <p class="eyebrow rv" data-cfg="final.heading"></p>
+        <h2 class="display display--final" id="t6" tabindex="-1">
+          <span class="line"><span data-cfg="final.title"></span></span>
+        </h2>
+        <p class="subtitle rv" data-cfg="final.subtitle"></p>
+
+        <div class="prose prose--final" id="final-body"></div>
+
+        <form class="answer" id="answer-form" novalidate>
+          <div class="choices rv" id="choices" role="radiogroup" aria-labelledby="final-question"></div>
+
+          <div class="reply" id="reply" hidden>
+            <label class="reply__label" for="reply-text" data-cfg="final.freeTextLabel"></label>
+            <textarea id="reply-text" class="reply__field" rows="4" maxlength="800" autocomplete="off" enterkeyhint="enter"></textarea>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button class="btn btn--send rv" id="btn-send" type="submit">
+            <span class="btn__label" data-cfg="final.send"></span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+          </button>
+
+          <p class="note rv" data-cfg="final.note"></p>
+        </form>
+
+        <div class="done" id="done" hidden aria-live="polite">
+          <h3 class="done__title" data-cfg="final.doneTitle"></h3>
+          <p class="done__text" data-cfg="final.doneText"></p>
+          <a class="btn btn--primary btn--compact" id="reopen" href="#" target="_blank" rel="noopener">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span class="btn__label" data-cfg="final.reopen"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

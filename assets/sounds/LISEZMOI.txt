@@ -1,0 +1,2 @@
+Optionnel. Les effets sonores sont déjà générés par le navigateur.
+Pour utiliser tes propres sons : dépose-les ici et renseigne audio.sfx dans js/config.js.

@@ -1,0 +1,3 @@
+Dépose ici tes 4 photos : photo-01.jpg, photo-02.jpg, photo-03.jpg, photo-04.jpg
+(JPG, 1200-1800 px sur le grand côté, moins de 400 Ko chacune).
+Les légendes se changent dans js/config.js.

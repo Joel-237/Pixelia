@@ -1,0 +1,9 @@
+Dépose tes musiques dans le dossier de la séquence correspondante :
+  intro/     séquence 01 - mystérieuses, douces, élégantes
+  access/    séquence 02 - légères, un peu électroniques, amusantes
+  memories/  séquence 03 - chaleureuses et émotionnelles
+  message/   séquence 04 - douces et romantiques
+  birthday/  séquence 05 (Joyeux anniversaire) - joyeuses, lumineuses, tendres (facultatif)
+  finale/    séquence 06 - cinématiques et chaleureuses
+Puis écris leurs noms EXACTS dans js/config.js (section audio.music).
+Format conseillé : .mp3 128 kbps.
